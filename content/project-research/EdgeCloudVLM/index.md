@@ -12,11 +12,14 @@ tags:
 featured: true
 page_type: projects
 
+# Google Scholar meta tags, read from the publication page (layouts/partials/hooks/head-end/scholar-citation.html)
+scholar_paper: "/publication/wang-2026-edgecloud-vlm"
+
 summary: Quantizing a VLM vision encoder for a Qualcomm QCS8550 NPU. Eleven configurations were evaluated on GPU; four execute on target. The finding is less about what quantization costs than about which measurements survive the move from development to deployment.
 ---
 <div style="text-align: justify;">
 
-> **Evaluating Vision Encoder Quantization for Edge-Cloud VLMs: Where Evaluation Breaks When Moving from Development to Deployment.** *Manuscript to be submitted.*
+> **Evaluating Vision Encoder Quantization for Edge-Cloud VLMs: Where Evaluation Breaks When Moving from Development to Deployment.** *Preprint, 2026.* [PDF](../../publication/wang-2026-edgecloud-vlm/wang2026-edge-cloud-vlm-quantization-zenodo-preprint.pdf)
 
 ## Development and deployment are two different problems
 
@@ -92,7 +95,7 @@ What generalizes is not the numbers. It is that a measurement carries an environ
 
 ---
 
-**Paper:** manuscript to be submitted.
+**Paper:** [preprint (PDF)](../../publication/wang-2026-edgecloud-vlm/wang2026-edge-cloud-vlm-quantization-zenodo-preprint.pdf)
 
 **Code, the 14-entry failure catalog and the complete measurement set:** [github.com/WangWeiCheng-TJ/Evaluating-Quantization-for-VLMs](https://github.com/WangWeiCheng-TJ/Evaluating-Quantization-for-VLMs)
 

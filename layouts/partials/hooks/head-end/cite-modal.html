@@ -1,0 +1,56 @@
+{{/*
+  Cite button -> BibTeX dialog (like Google Scholar's "Cite"), instead of downloading cite.bib.
+  The theme renders Cite as <a data-filename=".../cite.bib">; clicks on it are intercepted here.
+  Without JS the link still works as a plain download.
+*/}}
+<style>
+  #cite-dialog { max-width: min(42rem, 92vw); width: 100%; padding: 0; border: none; border-radius: .75rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,.3); background: #fff; color: #111827; }
+  #cite-dialog::backdrop { background: rgba(0,0,0,.45); }
+  html.dark #cite-dialog { background: #1f2937; color: #f3f4f6; }
+  #cite-dialog .cite-head { display: flex; justify-content: space-between; align-items: center;
+    padding: .9rem 1.2rem; border-bottom: 1px solid rgba(127,127,127,.25); font-weight: 600; }
+  #cite-dialog .cite-close { background: none; border: none; font-size: 1.5rem; line-height: 1; cursor: pointer; color: inherit; }
+  #cite-dialog pre { margin: 0; padding: 1rem 1.2rem; max-height: 60vh; overflow: auto; white-space: pre-wrap;
+    word-break: break-word; font-size: .85rem; line-height: 1.45; background: rgba(127,127,127,.08); }
+  #cite-dialog .cite-actions { display: flex; gap: .6rem; justify-content: flex-end; padding: .9rem 1.2rem;
+    border-top: 1px solid rgba(127,127,127,.25); }
+  #cite-dialog .cite-actions a, #cite-dialog .cite-actions button { padding: .4rem .9rem; border-radius: .4rem;
+    font-size: .9rem; cursor: pointer; border: 1px solid rgba(127,127,127,.4); background: none; color: inherit; text-decoration: none; }
+  #cite-dialog .cite-actions .cite-copy { background: #2563eb; border-color: #2563eb; color: #fff; }
+</style>
+<script>
+document.addEventListener('click', async function (e) {
+  const a = e.target.closest('a[data-filename$="cite.bib"]');
+  if (!a || typeof HTMLDialogElement === 'undefined') return;
+  e.preventDefault();
+  let d = document.getElementById('cite-dialog');
+  if (!d) {
+    d = document.createElement('dialog');
+    d.id = 'cite-dialog';
+    d.innerHTML = '<div class="cite-head"><span>Cite (BibTeX)</span>' +
+      '<button type="button" class="cite-close" aria-label="Close">&times;</button></div>' +
+      '<pre></pre><div class="cite-actions"><a class="cite-dl" download>Download .bib</a>' +
+      '<button type="button" class="cite-copy">Copy</button></div>';
+    document.body.appendChild(d);
+    d.querySelector('.cite-close').onclick = () => d.close();
+    d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
+    d.querySelector('.cite-copy').onclick = async function () {
+      await navigator.clipboard.writeText(d.querySelector('pre').textContent);
+      this.textContent = 'Copied';
+      setTimeout(() => { this.textContent = 'Copy'; }, 1500);
+    };
+  }
+  const pre = d.querySelector('pre');
+  pre.textContent = 'Loading…';
+  d.querySelector('.cite-dl').href = a.href;
+  d.showModal();
+  try {
+    const r = await fetch(a.href);
+    if (!r.ok) throw new Error(r.status);
+    pre.textContent = (await r.text()).trim();
+  } catch (err) {
+    pre.textContent = 'Could not load ' + a.href + ' (' + err.message + ')';
+  }
+});
+</script>

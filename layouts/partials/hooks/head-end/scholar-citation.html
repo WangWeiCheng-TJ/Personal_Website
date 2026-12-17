@@ -1,0 +1,35 @@
+{{/*
+  Google Scholar (Highwire Press) meta tags.
+
+  A publication page opts in by setting `scholar_pdf` to a PDF inside its own page
+  bundle (and optionally `scholar_doi`), so citation_pdf_url always points at a file
+  hosted on this site.
+
+  Any other page (e.g. a project write-up) can carry the same tags by setting
+  `scholar_paper` to that publication page's path; all metadata is read from there,
+  so the paper's title, authors, date and PDF are defined in one place.
+*/}}
+{{- $src := . -}}
+{{- with .Params.scholar_paper -}}
+  {{- $src = site.GetPage . -}}
+  {{- if not $src -}}
+    {{- errorf "scholar_paper %q not found (set on %s)" . $.File.Path -}}
+  {{- end -}}
+{{- end -}}
+{{- with $src.Params.scholar_pdf -}}
+  {{- $pdf := $src.Resources.GetMatch . -}}
+  {{- if not $pdf -}}
+    {{- errorf "scholar_pdf %q not found in page bundle %s" . $src.File.Path -}}
+  {{- end }}
+<meta name="citation_title" content="{{ $src.Title }}" />
+  {{- range $src.Params.authors }}
+    {{- $name := . -}}
+    {{- with site.GetPage (printf "/authors/%s" (urlize .)) }}{{ $name = .Title }}{{ end }}
+<meta name="citation_author" content="{{ $name }}" />
+  {{- end }}
+<meta name="citation_publication_date" content="{{ $src.Date.Format "2006/01/02" }}" />
+  {{- with $src.Params.scholar_doi }}
+<meta name="citation_doi" content="{{ . }}" />
+  {{- end }}
+<meta name="citation_pdf_url" content="{{ $pdf.Permalink }}" />
+{{- end -}}
