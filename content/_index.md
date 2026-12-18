@@ -17,7 +17,7 @@ sections:
         <p style="text-align: justify;">
         After 10 years of working with real-world data and use scenarios, I am now looking for opportunities to take a step closer to the deployment side.
 
-        With a focus on computer vision, audio and machine learning, I have been working on identifying when, where and how ML models/frameworks would fail when applied to real-world data and deployment constraints across my work prior to and during my PhD at Ghent University-imec. Years of work have led to recognition including 13 peer-reviewed publications (7 journal papers, ICIP oral), 150+ citations, an APICTA Award, and a Top 3% Master’s graduate honor. After my PhD, I extended this work to VLM quantization for edge-cloud deployment with Qualcomm AI Hub, as well as synthetic data generation to bridge cross-site domain shift.
+        With a focus on computer vision, audio and machine learning, I have been working on identifying when, where and how ML models/frameworks would fail when applied to real-world data and deployment constraints across my work prior to and during my PhD at Ghent University-imec. Years of work have led to recognition including 13 peer-reviewed publications (7 journal papers, ICIP oral), 150+ citations, an APICTA Award, and a Top 3% Master’s graduate honor. My most recent work extends this to domain-specific VLM fine-tuning and quantization, isolating visual-encoder bottlenecks across seen and unseen cases and evaluating the cross-environment (GPU/NPU) gap for edge-cloud VLMs.
 
         After closing my chapter in Belgium, I returned to Taiwan in late August and am now actively looking for new opportunities.
         </p>
@@ -45,6 +45,14 @@ sections:
       subtitle: ''
       text: |-
         <ul class="hb-timeline">
+
+          <li class="hb-timeline__item hb-timeline__item--now">
+            <div class="hb-timeline__date">2026.12</div>
+            <div class="hb-timeline__body">
+              <p class="hb-timeline__title"><span class="hb-timeline__tag">Research</span><a href="project-research/finetunevlm/">Finetune VLM: replacing the visual front-end for industrial defect inspection</a></p>
+              <p class="hb-timeline__text">Isolating which part of Qwen2.5-VL-3B limits defect inspection. Replacing the native visual front-end with a frozen DINOv2 raises defect-type accuracy by 62% with 28× fewer front-end GFLOPs, and a hierarchical workflow handles unseen defect types. <em>Preprint.</em></p>
+            </div>
+          </li>
 
           <li class="hb-timeline__item hb-timeline__item--now">
             <div class="hb-timeline__date">2026 to now</div>
