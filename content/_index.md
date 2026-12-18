@@ -17,14 +17,14 @@ sections:
         <p style="text-align: justify;">
         After 10 years of working with real-world data and use scenarios, I am now looking for opportunities to take a step closer to the deployment side.
 
-        With a focus on computer vision, audio and machine learning, I have been working on identifying when, where and how ML models/frameworks would fail when applied to real-world data and deployment constraints across my work prior to and during my PhD at Ghent University-imec. Years of work have led to recognition including 13 peer-reviewed publications (7 journal papers, ICIP oral), 150+ citations, an APICTA Award, and a Top 3% Master’s graduate honor. My most recent work extends this to domain-specific VLM fine-tuning and quantization, isolating visual-encoder bottlenecks across seen and unseen cases and evaluating the cross-environment (GPU/NPU) gap for edge-cloud VLMs.
+        With a focus on computer vision, audio and machine learning, I have been working on identifying when, where and how ML models/frameworks would fail when applied to real-world data and deployment constraints across my work prior to and during my PhD at Ghent University-imec. Years of work have led to recognition including 13 peer-reviewed publications (7 journal papers, ICIP oral), 160+ citations, an APICTA Award, and a Top 3% Master’s graduate honor. My most recent work extends this to domain-specific VLM fine-tuning and quantization, isolating visual-encoder bottlenecks across seen and unseen cases and evaluating the cross-environment (GPU/NPU) gap for edge-cloud VLMs.
 
         After closing my chapter in Belgium, I returned to Taiwan in late August and am now actively looking for new opportunities.
         </p>
       # Show a call-to-action button under your biography? (optional)
       button:
         text: Download CV
-        url: uploads/Resume_Wei-Cheng Wang_0919.pdf
+        url: uploads/Resume_Wei-Cheng Wang_1218.pdf
     design:
       css_class: dark
       background:
